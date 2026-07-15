@@ -373,7 +373,7 @@ entertainment media on average tend to have lower average wellbeing —
 perhaps because chronic heavy media use reflects lower trait
 self-control, which itself predicts lower wellbeing.</li>
 <li><strong>Within persons</strong>: on days when someone watches more
-than usual, their wellbeing is slightly higher — consistent with
+than usual, their wellbeing tends to be higher — consistent with
 short-term escapism or mood repair through media use.</li>
 </ol>
 <p>Because these processes were built into the simulation, they are
@@ -390,68 +390,71 @@ simulation).</p>
 <p><code>decompose_within_between()</code> splits each specified
 variable into up to three components:</p>
 <ul>
-<li><strong><code>_grand_mean_centered</code></strong>:
-grand-mean-centered value</li>
 <li><strong><code>_between_{group}</code></strong>: group mean (stable
 between-group component)</li>
 <li><strong><code>_within_{group}</code></strong>: deviation from the
 group mean (within-group fluctuation)</li>
+<li><strong><code>_grand_mean_centered</code></strong>:
+grand-mean-centered value (opt-in; see below)</li>
 </ul>
 <p>The <code>vars</code> argument names the variables to decompose.
-<code>group</code> names the grouping variable.</p>
+<code>group</code> names the grouping variable. By default,
+<code>decompose_within_between()</code> returns the within- and
+between-group components — the two predictors REWB models need.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>media_diary <span class="sc">|&gt;</span></span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="fu">decompose_within_between</span>(<span class="at">group =</span> <span class="st">&quot;person&quot;</span>, <span class="at">vars =</span> <span class="st">&quot;screen_time&quot;</span>) <span class="sc">|&gt;</span></span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">starts_with</span>(<span class="st">&quot;screen_time_&quot;</span>))</span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1,400 × 3</span></span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;    screen_time_grand_mean_centered screen_time_between_…¹ screen_time_within_p…²</span></span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt;                              &lt;dbl&gt;                  &lt;dbl&gt;                  &lt;dbl&gt;</span></span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;  1                          -48.7                    69.9                   10.1</span></span>
-<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt;  2                           -8.66                   69.9                   50.1</span></span>
-<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt;  3                          -30.7                    69.9                   28.1</span></span>
-<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;  4                          -16.7                    69.9                   42.1</span></span>
-<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;  5                         -108.                     69.9                  -48.9</span></span>
-<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt;  6                          -44.7                    69.9                   14.1</span></span>
-<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt;  7                          -80.7                    69.9                  -21.9</span></span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt;  8                          -70.7                    69.9                  -11.9</span></span>
-<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt;  9                          -89.7                    69.9                  -30.9</span></span>
-<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt; 10                          -46.7                    69.9                   12.1</span></span>
-<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; # ℹ 1,390 more rows</span></span>
-<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt; # ℹ abbreviated names: ¹​screen_time_between_person, ²​screen_time_within_person</span></span></code></pre></div>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1,400 × 2</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;    screen_time_between_person screen_time_within_person</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt;                         &lt;dbl&gt;                     &lt;dbl&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;  1                       69.9                      10.1</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt;  2                       69.9                      50.1</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt;  3                       69.9                      28.1</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;  4                       69.9                      42.1</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;  5                       69.9                     -48.9</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt;  6                       69.9                      14.1</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt;  7                       69.9                     -21.9</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt;  8                       69.9                     -11.9</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt;  9                       69.9                     -30.9</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt; 10                       69.9                      12.1</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; # ℹ 1,390 more rows</span></span></code></pre></div>
 <p><code>screen_time_within_person</code> is the group-mean-centred
 score: how many more (or fewer) minutes this person watched today
 compared to their own average. <code>screen_time_between_person</code>
 is the person’s average screen time, repeated for every row belonging to
-that person. <code>screen_time_grand_mean_centered</code> is the
-grand-mean-centred value, which shows each observation’s deviation from
-the overall mean.</p>
+that person.</p>
 <div id="selecting-components" class="section level3">
 <h3>Selecting Components</h3>
-<p>By default all three components are returned. Use the
-<code>components</code> argument to select a subset. For REWB models,
-the within and between components are the predictors you need.</p>
+<p>Use the <code>components</code> argument to add the
+grand-mean-centered score, or to restrict the output to a single
+component.</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>media_diary <span class="sc">|&gt;</span></span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  <span class="fu">decompose_within_between</span>(</span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>    <span class="at">group =</span> <span class="st">&quot;person&quot;</span>,</span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>    <span class="at">vars =</span> <span class="st">&quot;screen_time&quot;</span>,</span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>    <span class="at">components =</span> <span class="fu">c</span>(<span class="st">&quot;within&quot;</span>, <span class="st">&quot;between&quot;</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>    <span class="at">components =</span> <span class="fu">c</span>(<span class="st">&quot;within&quot;</span>, <span class="st">&quot;between&quot;</span>, <span class="st">&quot;gmc&quot;</span>)</span>
 <span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">starts_with</span>(<span class="st">&quot;screen_time&quot;</span>))</span>
-<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1,400 × 3</span></span>
-<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;    screen_time screen_time_between_person screen_time_within_person</span></span>
-<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt;          &lt;dbl&gt;                      &lt;dbl&gt;                     &lt;dbl&gt;</span></span>
-<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt;  1          80                       69.9                      10.1</span></span>
-<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt;  2         120                       69.9                      50.1</span></span>
-<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt;  3          98                       69.9                      28.1</span></span>
-<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt;  4         112                       69.9                      42.1</span></span>
-<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt;  5          21                       69.9                     -48.9</span></span>
-<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt;  6          84                       69.9                      14.1</span></span>
-<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt;  7          48                       69.9                     -21.9</span></span>
-<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt;  8          58                       69.9                     -11.9</span></span>
-<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co">#&gt;  9          39                       69.9                     -30.9</span></span>
-<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co">#&gt; 10          82                       69.9                      12.1</span></span>
-<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co">#&gt; # ℹ 1,390 more rows</span></span></code></pre></div>
-<p>Valid values for <code>components</code> are any non-empty subset of
-<code>c(&quot;within&quot;, &quot;between&quot;, &quot;gmc&quot;)</code>.</p>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1,400 × 4</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;    screen_time screen_time_grand_mean_centered screen_time_between_person</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt;          &lt;dbl&gt;                           &lt;dbl&gt;                      &lt;dbl&gt;</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt;  1          80                          -48.7                        69.9</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt;  2         120                           -8.66                       69.9</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt;  3          98                          -30.7                        69.9</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt;  4         112                          -16.7                        69.9</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt;  5          21                         -108.                         69.9</span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt;  6          84                          -44.7                        69.9</span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt;  7          48                          -80.7                        69.9</span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt;  8          58                          -70.7                        69.9</span></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co">#&gt;  9          39                          -89.7                        69.9</span></span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co">#&gt; 10          82                          -46.7                        69.9</span></span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co">#&gt; # ℹ 1,390 more rows</span></span>
+<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a><span class="co">#&gt; # ℹ 1 more variable: screen_time_within_person &lt;dbl&gt;</span></span></code></pre></div>
+<p><code>screen_time_grand_mean_centered</code> is the
+grand-mean-centred value, which shows each observation’s deviation from
+the overall mean. Valid values for <code>components</code> are any
+non-empty subset of <code>c(&quot;within&quot;, &quot;between&quot;, &quot;gmc&quot;)</code>; the
+default is <code>c(&quot;within&quot;, &quot;between&quot;)</code>.</p>
 </div>
 <div id="customising-column-names" class="section level3">
 <h3>Customising Column Names</h3>

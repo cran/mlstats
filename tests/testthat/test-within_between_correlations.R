@@ -1102,6 +1102,13 @@ test_that("method='sem' excludes within-only variables from the between-group mo
   data$wi <- rnorm(200)
   data$x <- rnorm(200)
 
+  # Group-mean-center `wi` so that it has *exactly* zero between-group
+  # variance, i.e. it is genuinely within-only and must be dropped from the
+  # between (level 2) model. Plain `rnorm()` would leave a small but nonzero
+  # between-group variance, which does not meet the ICC ~ 0 criterion used by
+  # .wb_cor_sem(), so the exclusion path being tested here would not be taken.
+  data$wi <- data$wi - stats::ave(data$wi, data$group)
+
   result <- suppressWarnings(
     within_between_correlations(data, "group", c("wi", "x"), method = "sem")
   )
@@ -1389,5 +1396,47 @@ test_that("method='bayes' ignores significance with a message", {
       folder = bayes_cache_folder
     ),
     "no effect"
+  )
+})
+test_that("within_between_correlations errors informatively on all-NA variables", {
+  data <- data.frame(
+    group = rep(1:5, each = 4),
+    x = rnorm(20),
+    y = NA_real_
+  )
+
+  expect_error(
+    within_between_correlations(data, group = "group", vars = c("x", "y")),
+    "only missing values"
+  )
+})
+
+test_that("within_between_correlations warns on and excludes missing groups", {
+  set.seed(8104)
+  data <- data.frame(
+    group = rep(1:10, each = 10),
+    x = rnorm(100),
+    y = rnorm(100)
+  )
+  data_na <- data
+  data_na$group[1:10] <- NA
+
+  result_na <- expect_warning_value(
+    within_between_correlations(data_na, group = "group", vars = c("x", "y")),
+    "missing value on the grouping variable"
+  )
+  result_filtered <- within_between_correlations(
+    data[data$group != 1, ],
+    group = "group",
+    vars = c("x", "y")
+  )
+
+  expect_equal(
+    vctrs::vec_data(result_na$`1`),
+    vctrs::vec_data(result_filtered$`1`)
+  )
+  expect_equal(
+    vctrs::vec_data(result_na$`2`),
+    vctrs::vec_data(result_filtered$`2`)
   )
 })

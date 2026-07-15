@@ -17,10 +17,12 @@
 #' @param group A character string specifying the name of the grouping variable.
 #' @param vars A character vector specifying the names of variables to decompose.
 #' @param components A character vector specifying which components to compute.
-#'   Any subset of \code{c("gmc", "between", "within")} (default: all three).
-#'   \code{"gmc"} = grand mean centering, \code{"between"} = group means,
-#'   \code{"within"} = within-group deviations. If \code{"within"} is requested
-#'   without \code{"between"}, the between component is computed internally as an
+#'   Any subset of \code{c("gmc", "between", "within")} (default:
+#'   \code{c("between", "within")}). \code{"gmc"} = grand mean centering,
+#'   \code{"between"} = group means, \code{"within"} = within-group deviations.
+#'   Grand mean centered scores are not included by default and must be
+#'   requested explicitly. If \code{"within"} is requested without
+#'   \code{"between"}, the between component is computed internally as an
 #'   intermediate step and not included in the output.
 #' @param gmc_pattern A glue-style naming pattern for grand-mean-centered columns.
 #'   Use \code{{col}} for the variable name. Default: \code{"{col}_grand_mean_centered"}.
@@ -53,22 +55,27 @@
 #' their group mean. This removes all between-group variance and represents the
 #' within-group effect of the predictor in REWB models.
 #'
+#' Observations with a missing value on \code{group} are kept in the output,
+#' but their between- and within-group components are set to \code{NA} (with a
+#' warning): without a known group, no group mean can be assigned. Grand mean
+#' centering does not involve the grouping variable and is unaffected.
+#'
 #' @examples
 #' data("media_diary")
 #'
-#' # Decompose all three components (default)
+#' # Decompose between and within components (default)
 #' result <- decompose_within_between(
 #'   data = media_diary,
 #'   group = "person",
 #'   vars = c("stress", "screen_time")
 #' )
 #'
-#' # Only between and within (no grand mean centering)
-#' result_wb <- decompose_within_between(
+#' # Include grand mean centered scores as well
+#' result_gmc <- decompose_within_between(
 #'   data = media_diary,
 #'   group = "person",
 #'   vars = c("stress", "screen_time"),
-#'   components = c("between", "within")
+#'   components = c("gmc", "between", "within")
 #' )
 #'
 #' # Custom column naming: flat suffixes without the group name
@@ -96,12 +103,16 @@ decompose_within_between <- function(
   data,
   group,
   vars,
-  components = c("gmc", "between", "within"),
+  components = c("between", "within"),
   gmc_pattern = "{col}_grand_mean_centered",
   between_pattern = "{col}_between_{group}",
   within_pattern = "{col}_within_{group}"
 ) {
-  components <- base::match.arg(components, several.ok = TRUE)
+  components <- base::match.arg(
+    components,
+    choices = c("gmc", "between", "within"),
+    several.ok = TRUE
+  )
 
   # Validate inputs
   .validate_group_vars(data, group, vars)
@@ -130,6 +141,17 @@ decompose_within_between <- function(
 
   # Between and/or within components
   if ("between" %in% components || "within" %in% components) {
+    # dplyr::group_by() would treat NA as a group of its own and hand those
+    # observations a "group mean" computed across all unknown-group rows.
+    # Their components are set to NA after the fact instead (the rows are
+    # kept so the output still aligns with the input data).
+    na_group <- base::is.na(data[[group]])
+    if (base::any(na_group)) {
+      cli::cli_warn(c(
+        "{base::sum(na_group)} observation{?s} {?has/have} a missing value on the grouping variable {.val {group}}.",
+        "i" = "{cli::qty(base::sum(na_group))}{?Its/Their} between- and within-group components are set to {.val NA}."
+      ))
+    }
     # Between: group means (always needed when within is requested, even if not
     # in final output, because within is defined as x - group_mean)
     result <- result |>
@@ -168,6 +190,24 @@ decompose_within_between <- function(
         base::character(1)
       )
       result <- dplyr::select(result, -dplyr::all_of(between_col_names))
+    }
+
+    if (base::any(na_group)) {
+      component_cols <- base::character(0)
+      for (pattern in base::c(
+        if ("between" %in% components) between_pattern,
+        if ("within" %in% components) within_pattern
+      )) {
+        component_cols <- base::c(
+          component_cols,
+          base::vapply(
+            vars,
+            function(v) .eval_name_pattern(pattern, v, group),
+            base::character(1)
+          )
+        )
+      }
+      result[na_group, component_cols] <- NA
     }
   }
 

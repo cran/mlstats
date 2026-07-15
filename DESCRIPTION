@@ -1,6 +1,6 @@
 Package: mlstats
 Title: Multilevel Descriptive Statistics and Data Preparation
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: 
     person("Felix", "Dietrich", , "mail@felix-dietrich.de", role = c("aut", "cre", "cph"))
 Description: Provides tools for multilevel descriptive statistics and data preparation.
@@ -27,8 +27,8 @@ VignetteBuilder: knitr
 Imports: cli, dplyr, lme4, pillar, rlang, scales, stringr, tibble,
         tinytable, vctrs
 NeedsCompilation: no
-Packaged: 2026-07-05 11:33:49 UTC; felix
+Packaged: 2026-07-15 12:44:36 UTC; felix
 Author: Felix Dietrich [aut, cre, cph]
 Maintainer: Felix Dietrich <mail@felix-dietrich.de>
 Repository: CRAN
-Date/Publication: 2026-07-11 09:00:02 UTC
+Date/Publication: 2026-07-15 13:20:02 UTC

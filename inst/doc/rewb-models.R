@@ -24,7 +24,7 @@ media_diary |>
   decompose_within_between(
     group = "person",
     vars = "screen_time",
-    components = c("within", "between")
+    components = c("within", "between", "gmc")
   ) |>
   select(starts_with("screen_time"))
 
