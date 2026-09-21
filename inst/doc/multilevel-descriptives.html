@@ -350,9 +350,11 @@ functions see <code>vignette(&quot;mlstats&quot;)</code>.</p>
 <div id="example-data" class="section level2">
 <h2>Example Data</h2>
 <p>We use <code>media_diary</code>, a simulated daily diary dataset
-included with <strong>mlstats</strong> (100 participants over 14 days;
-<em>N</em> = 100 persons, <em>T</em> = 1,400 daily observations). The
-variables are:</p>
+included with <strong>mlstats</strong> (100 participants asked to
+complete up to 14 daily surveys; as in most real mobile diary studies,
+not everyone completed every day, so <em>T</em> varies from 5 to 14
+observations per person, 1,184 total across the <em>N</em> = 100
+persons). The variables are:</p>
 <ul>
 <li><strong><code>person</code></strong>: person identifier</li>
 <li><strong><code>self_control</code></strong>: trait self-control
@@ -397,14 +399,16 @@ triangle).</p>
 <span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt;   variable        `1`    `2`   `3`    `4`</span></span>
 <span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt;   ------------ ------ ------ ----- ------</span></span>
 <span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt; 1 self_control      –     NA    NA     NA</span></span>
-<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt; 2 wellbeing     0.61*      – 0.42* -0.43*</span></span>
-<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt; 3 screen_time  -0.67* -0.34*     –  0.29*</span></span>
-<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt; 4 stress       -0.53* -0.38* 0.38*      –</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt; 2 wellbeing     0.47*      – 0.42* -0.40*</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt; 3 screen_time  -0.66* -0.32*     –  0.29*</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt; 4 stress       -0.55* -0.27* 0.46*      –</span></span>
 <span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt;   ============ ====== ====== ===== ======</span></span>
 <span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt; # ℹ Within-person correlations above, between-person correlations below the</span></span>
 <span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt; #   diagonal.</span></span>
 <span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; # ℹ All correlations marked with a star are significant at p &lt; .05.</span></span>
-<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt; # ℹ Correlations estimated via variance decomposition.</span></span></code></pre></div>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt; # ℹ Based on 100 persons and 1,184 observations (median 12 per person; range:</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt; #   5–14).</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt; # ℹ Correlations estimated via variance decomposition.</span></span></code></pre></div>
 <div id="reading-the-matrix" class="section level3">
 <h3>Reading the Matrix</h3>
 <p><strong>Upper triangle — within-person correlations:</strong> Each
@@ -437,12 +441,14 @@ sometimes differ in direction:</p>
 <span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt;   variable       `1`   `2`</span></span>
 <span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;   ----------- ------ -----</span></span>
 <span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt; 1 wellbeing        – 0.42*</span></span>
-<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; 2 screen_time -0.34*     –</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; 2 screen_time -0.32*     –</span></span>
 <span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt;   =========== ====== =====</span></span>
 <span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; # ℹ Within-person correlations above, between-person correlations below the</span></span>
 <span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; #   diagonal.</span></span>
 <span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; # ℹ All correlations marked with a star are significant at p &lt; .05.</span></span>
-<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt; # ℹ Correlations estimated via variance decomposition.</span></span></code></pre></div>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt; # ℹ Based on 100 persons and 1,184 observations (median 12 per person; range:</span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt; #   5–14).</span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt; # ℹ Correlations estimated via variance decomposition.</span></span></code></pre></div>
 <p>The two correlations for <code>screen_time</code> and
 <code>wellbeing</code> tell different stories:</p>
 <ul>
@@ -457,7 +463,7 @@ self-control.</li>
 </ul>
 <p>Now look at what a naive pooled correlation gives:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">cor</span>(media_diary<span class="sc">$</span>screen_time, media_diary<span class="sc">$</span>wellbeing)</span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt; [1] 0.04597101</span></span></code></pre></div>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt; [1] 0.07788938</span></span></code></pre></div>
 <p>The pooled correlation is near zero. A researcher relying only on
 this number would conclude that entertainment media use has no
 relationship with wellbeing — missing a real positive within-person
@@ -526,16 +532,18 @@ deviations, ranges, and ICCs to the output:</p>
 <span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt;   ============ ===== ====== ===== ========= ===== ===== ===== ===== =====</span></span>
 <span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt;   variable     n_obs      m    sd     range   `1`   `2`   `3`   `4`   icc</span></span>
 <span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt;   ------------ ----- ------ ----- --------- ----- ----- ----- ----- -----</span></span>
-<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt; 1 Self control   100   4.03  0.83 1.60–5.80     –    NA    NA    NA  1.00</span></span>
-<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt; 2 Wellbeing    1,400   4.45  0.87 1.50–6.90  .61*     –  .42* -.43*   .46</span></span>
-<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt; 3 Screen time  1,400 128.66 42.29     0–272 -.67* -.34*     –  .29*   .45</span></span>
-<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt; 4 Stress       1,400   3.81  0.91       1–7 -.53* -.38*  .38*     –   .33</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt; 1 Self control   100   3.93  0.70 2.40–6.20     –    NA    NA    NA  1.00</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt; 2 Wellbeing    1,184   4.42  0.89 1.50–7.00  .47*     –  .42* -.40*   .50</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt; 3 Screen time  1,184 132.05 39.01    15–246 -.66* -.32*     –  .29*   .34</span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt; 4 Stress       1,184   3.77  0.95       1–7 -.55* -.27*  .46*     –   .39</span></span>
 <span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="co">#&gt;   ============ ===== ====== ===== ========= ===== ===== ===== ===== =====</span></span>
 <span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="co">#&gt; # ℹ Within-person correlations above, between-person correlations below the</span></span>
 <span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co">#&gt; #   diagonal.</span></span>
 <span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="co">#&gt; # ℹ All correlations marked with a star are significant at p &lt; .05.</span></span>
-<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co">#&gt; # ℹ Correlations estimated via variance decomposition.</span></span>
-<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co">#&gt; # ℹ Group-weighted multilevel descriptive statistics computed with mlstats.</span></span></code></pre></div>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co">#&gt; # ℹ Based on 100 persons and 1,184 observations (median 12 per person; range:</span></span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co">#&gt; #   5–14).</span></span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="co">#&gt; # ℹ Correlations estimated via variance decomposition.</span></span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a><span class="co">#&gt; # ℹ Group-weighted multilevel descriptive statistics computed with mlstats.</span></span></code></pre></div>
 <div id="customising-the-output" class="section level3">
 <h3>Customising the Output</h3>
 <p>Several options control the appearance:</p>
@@ -551,18 +559,20 @@ deviations, ranges, and ICCs to the output:</p>
 <span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt;   ============ ===== ====== ===== ========= ===== ======== ======== ========</span></span>
 <span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt;   variable     n_obs      m    sd     range   `1`      `2`      `3`      `4`</span></span>
 <span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt;   ------------ ----- ------ ----- --------- ----- -------- -------- --------</span></span>
-<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt; 1 Self control   100   4.03  0.83 1.60–5.80     –  0.61*** -0.67*** -0.53***</span></span>
-<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt; 2 Wellbeing    1,400   4.45  0.87 1.50–6.90    NA        – -0.34*** -0.38***</span></span>
-<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt; 3 Screen time  1,400 128.66 42.29     0–272    NA  0.42***        –  0.38***</span></span>
-<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a><span class="co">#&gt; 4 Stress       1,400   3.81  0.91       1–7    NA -0.43***  0.29***        –</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt; 1 Self control   100   3.93  0.70 2.40–6.20     –  0.47*** -0.66*** -0.55***</span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt; 2 Wellbeing    1,184   4.42  0.89 1.50–7.00    NA        –  -0.32**  -0.27**</span></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt; 3 Screen time  1,184 132.05 39.01    15–246    NA  0.42***        –  0.46***</span></span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a><span class="co">#&gt; 4 Stress       1,184   3.77  0.95       1–7    NA -0.40***  0.29***        –</span></span>
 <span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a><span class="co">#&gt;   ============ ===== ====== ===== ========= ===== ======== ======== ========</span></span>
 <span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="co">#&gt; # ℹ 1 more variable: icc &lt;mls&gt;</span></span>
 <span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a><span class="co">#&gt; # ℹ Between-person correlations above, within-person correlations below the</span></span>
 <span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a><span class="co">#&gt; #   diagonal.</span></span>
 <span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a><span class="co">#&gt; # ℹ Correlations marked with * are significant at p &lt; .05, ** at p &lt; .01, and</span></span>
 <span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a><span class="co">#&gt; #   *** at p &lt; .001.</span></span>
-<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a><span class="co">#&gt; # ℹ Correlations estimated via variance decomposition.</span></span>
-<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a><span class="co">#&gt; # ℹ Group-weighted multilevel descriptive statistics computed with mlstats.</span></span></code></pre></div>
+<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a><span class="co">#&gt; # ℹ Based on 100 persons and 1,184 observations (median 12 per person; range:</span></span>
+<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a><span class="co">#&gt; #   5–14).</span></span>
+<span id="cb9-25"><a href="#cb9-25" tabindex="-1"></a><span class="co">#&gt; # ℹ Correlations estimated via variance decomposition.</span></span>
+<span id="cb9-26"><a href="#cb9-26" tabindex="-1"></a><span class="co">#&gt; # ℹ Group-weighted multilevel descriptive statistics computed with mlstats.</span></span></code></pre></div>
 <ul>
 <li><strong><code>significance = &quot;detailed&quot;</code></strong>: Adds one
 star for <em>p</em> &lt; .05, two for <em>p</em> &lt; .01, and three for
@@ -595,9 +605,9 @@ strips formatting and significance stars:</p>
 <span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt;   variable       `1`   `2`   `3`   `4`   icc</span></span>
 <span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
 <span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt; 1 Self control NA    NA    NA    NA     1   </span></span>
-<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt; 2 Wellbeing     0.61 NA     0.42 -0.43  0.46</span></span>
-<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt; 3 Screen time  -0.67 -0.34 NA     0.29  0.45</span></span>
-<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; 4 Stress       -0.53 -0.38  0.38 NA     0.33</span></span></code></pre></div>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt; 2 Wellbeing     0.47 NA     0.42 -0.4   0.5 </span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt; 3 Screen time  -0.66 -0.32 NA     0.29  0.34</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; 4 Stress       -0.55 -0.27  0.46 NA     0.39</span></span></code></pre></div>
 </div>
 </div>
 <div id="bayesian-estimation" class="section level2">

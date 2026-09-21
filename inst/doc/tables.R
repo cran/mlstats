@@ -27,7 +27,8 @@ print(result,
   format           = "tt",
   table_title      = "Daily diary study: descriptive statistics and multilevel correlations",
   correlation_note = "Within-person correlations above, between-person below the diagonal.",
-  note_text        = "N = 100 persons, 14 daily observations each. Simulated data."
+  group_size_note  = "Based on 100 persons; observations per person varied due to non-response.",
+  note_text        = "Simulated data."
 )
 
 ## ----gt-install, eval = FALSE-------------------------------------------------
@@ -72,7 +73,7 @@ result |>
     format           = "tt",
     table_title      = "Descriptive statistics and multilevel correlations",
     correlation_note = "Within-person correlations above, between-person below the diagonal.",
-    note_text        = "N = 100, T = 1,400 daily observations. Self-control was measured as a trait (between-person only)."
+    note_text        = "N = 100, T = 5-14 daily observations per person (1,184 total). Self-control was measured as a trait (between-person only)."
   )
 
 ## ----combined-gt--------------------------------------------------------------
@@ -92,7 +93,7 @@ result |>
     format           = "gt",
     table_title      = "Descriptive statistics and multilevel correlations",
     correlation_note = "Within-person correlations above, between-person below the diagonal.",
-    note_text        = "<i>Note</i>. <i>N</i> = 100, <i>T</i> = 1,400 daily observations."
+    note_text        = "<i>Note</i>. <i>N</i> = 100, <i>T</i> = 5–14 daily observations per person (1,184 total)."
   ) |>
   gt::tab_source_note(
     source_note = gt::html(

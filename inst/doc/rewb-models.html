@@ -360,9 +360,11 @@ and how to fit and interpret those models.</p>
 <div id="example-data" class="section level2">
 <h2>Example Data</h2>
 <p>We use <code>media_diary</code>, a simulated daily diary dataset
-included with <strong>mlstats</strong> (100 participants over 14 days;
-<em>N</em> = 100 persons, <em>T</em> = 1,400 daily observations). See
-<code>?media_diary</code> for details.</p>
+included with <strong>mlstats</strong> (100 participants asked to
+complete up to 14 daily surveys; as in most real mobile diary studies,
+not everyone completed every day, so <em>T</em> varies from 5 to 14
+observations per person, 1,184 total across the <em>N</em> = 100
+persons). See <code>?media_diary</code> for details.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;media_diary&quot;</span>)</span></code></pre></div>
 <p>The dataset was generated to illustrate two processes that can
 operate simultaneously — and in opposite directions — at within- and
@@ -404,20 +406,20 @@ between-group components — the two predictors REWB models need.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>media_diary <span class="sc">|&gt;</span></span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="fu">decompose_within_between</span>(<span class="at">group =</span> <span class="st">&quot;person&quot;</span>, <span class="at">vars =</span> <span class="st">&quot;screen_time&quot;</span>) <span class="sc">|&gt;</span></span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">starts_with</span>(<span class="st">&quot;screen_time_&quot;</span>))</span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1,400 × 2</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1,184 × 2</span></span>
 <span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;    screen_time_between_person screen_time_within_person</span></span>
 <span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt;                         &lt;dbl&gt;                     &lt;dbl&gt;</span></span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;  1                       69.9                      10.1</span></span>
-<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt;  2                       69.9                      50.1</span></span>
-<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt;  3                       69.9                      28.1</span></span>
-<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;  4                       69.9                      42.1</span></span>
-<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;  5                       69.9                     -48.9</span></span>
-<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt;  6                       69.9                      14.1</span></span>
-<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt;  7                       69.9                     -21.9</span></span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt;  8                       69.9                     -11.9</span></span>
-<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt;  9                       69.9                     -30.9</span></span>
-<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt; 10                       69.9                      12.1</span></span>
-<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; # ℹ 1,390 more rows</span></span></code></pre></div>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt;  1                         98                       -15</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt;  2                         98                       -16</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt;  3                         98                         5</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;  4                         98                         7</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;  5                         98                       -30</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt;  6                         98                        45</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt;  7                         98                        41</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt;  8                         98                         7</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt;  9                         98                       -23</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt; 10                         98                       -43</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; # ℹ 1,174 more rows</span></span></code></pre></div>
 <p><code>screen_time_within_person</code> is the group-mean-centred
 score: how many more (or fewer) minutes this person watched today
 compared to their own average. <code>screen_time_between_person</code>
@@ -435,20 +437,20 @@ component.</p>
 <span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>    <span class="at">components =</span> <span class="fu">c</span>(<span class="st">&quot;within&quot;</span>, <span class="st">&quot;between&quot;</span>, <span class="st">&quot;gmc&quot;</span>)</span>
 <span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">starts_with</span>(<span class="st">&quot;screen_time&quot;</span>))</span>
-<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1,400 × 4</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1,184 × 4</span></span>
 <span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;    screen_time screen_time_grand_mean_centered screen_time_between_person</span></span>
 <span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt;          &lt;dbl&gt;                           &lt;dbl&gt;                      &lt;dbl&gt;</span></span>
-<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt;  1          80                          -48.7                        69.9</span></span>
-<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt;  2         120                           -8.66                       69.9</span></span>
-<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt;  3          98                          -30.7                        69.9</span></span>
-<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt;  4         112                          -16.7                        69.9</span></span>
-<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt;  5          21                         -108.                         69.9</span></span>
-<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt;  6          84                          -44.7                        69.9</span></span>
-<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt;  7          48                          -80.7                        69.9</span></span>
-<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt;  8          58                          -70.7                        69.9</span></span>
-<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co">#&gt;  9          39                          -89.7                        69.9</span></span>
-<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co">#&gt; 10          82                          -46.7                        69.9</span></span>
-<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co">#&gt; # ℹ 1,390 more rows</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt;  1          83                          -49.0                          98</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt;  2          82                          -50.0                          98</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt;  3         103                          -29.0                          98</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt;  4         105                          -27.0                          98</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt;  5          68                          -64.0                          98</span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt;  6         143                           11.0                          98</span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt;  7         139                            6.95                         98</span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt;  8         105                          -27.0                          98</span></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co">#&gt;  9          75                          -57.0                          98</span></span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co">#&gt; 10          55                          -77.0                          98</span></span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co">#&gt; # ℹ 1,174 more rows</span></span>
 <span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a><span class="co">#&gt; # ℹ 1 more variable: screen_time_within_person &lt;dbl&gt;</span></span></code></pre></div>
 <p><code>screen_time_grand_mean_centered</code> is the
 grand-mean-centred value, which shows each observation’s deviation from
@@ -476,20 +478,20 @@ names:</p>
 <span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>    <span class="at">between_pattern =</span> <span class="st">&quot;{col}_bg&quot;</span></span>
 <span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">starts_with</span>(<span class="st">&quot;screen_time&quot;</span>))</span>
-<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1,400 × 3</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1,184 × 3</span></span>
 <span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt;    screen_time screen_time_bg screen_time_wg</span></span>
 <span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt;          &lt;dbl&gt;          &lt;dbl&gt;          &lt;dbl&gt;</span></span>
-<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt;  1          80           69.9           10.1</span></span>
-<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt;  2         120           69.9           50.1</span></span>
-<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt;  3          98           69.9           28.1</span></span>
-<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt;  4         112           69.9           42.1</span></span>
-<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co">#&gt;  5          21           69.9          -48.9</span></span>
-<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="co">#&gt;  6          84           69.9           14.1</span></span>
-<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a><span class="co">#&gt;  7          48           69.9          -21.9</span></span>
-<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt;  8          58           69.9          -11.9</span></span>
-<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a><span class="co">#&gt;  9          39           69.9          -30.9</span></span>
-<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="co">#&gt; 10          82           69.9           12.1</span></span>
-<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a><span class="co">#&gt; # ℹ 1,390 more rows</span></span></code></pre></div>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt;  1          83             98            -15</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt;  2          82             98            -16</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt;  3         103             98              5</span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt;  4         105             98              7</span></span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co">#&gt;  5          68             98            -30</span></span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="co">#&gt;  6         143             98             45</span></span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a><span class="co">#&gt;  7         139             98             41</span></span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt;  8         105             98              7</span></span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a><span class="co">#&gt;  9          75             98            -23</span></span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="co">#&gt; 10          55             98            -43</span></span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a><span class="co">#&gt; # ℹ 1,174 more rows</span></span></code></pre></div>
 </div>
 <div id="decomposing-multiple-variables-at-once" class="section level3">
 <h3>Decomposing Multiple Variables at Once</h3>
@@ -503,18 +505,18 @@ patterns apply to all variables:</p>
 <span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>    <span class="at">components =</span> <span class="fu">c</span>(<span class="st">&quot;within&quot;</span>, <span class="st">&quot;between&quot;</span>)</span>
 <span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>  <span class="fu">glimpse</span>()</span>
-<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; Rows: 1,400</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; Rows: 1,184</span></span>
 <span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; Columns: 10</span></span>
 <span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; $ person                     &lt;int&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2…</span></span>
-<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; $ self_control               &lt;dbl&gt; 5.1, 5.1, 5.1, 5.1, 5.1, 5.1, 5.1, 5.1, 5.1…</span></span>
-<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; $ wellbeing                  &lt;dbl&gt; 4.9, 5.4, 5.8, 6.5, 5.5, 5.9, 6.4, 5.7, 6.5…</span></span>
-<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt; $ screen_time                &lt;dbl&gt; 80, 120, 98, 112, 21, 84, 48, 58, 39, 82, 8…</span></span>
-<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt; $ stress                     &lt;dbl&gt; 4.1, 4.0, 3.4, 3.5, 2.8, 3.2, 2.6, 2.6, 2.4…</span></span>
-<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt; $ enjoyment                  &lt;dbl&gt; 5.7, 5.6, 5.0, 6.2, 4.4, 6.0, 5.1, 4.5, 5.3…</span></span>
-<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; $ screen_time_between_person &lt;dbl&gt; 69.92857, 69.92857, 69.92857, 69.92857, 69.…</span></span>
-<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; $ stress_between_person      &lt;dbl&gt; 3.257143, 3.257143, 3.257143, 3.257143, 3.2…</span></span>
-<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt; $ screen_time_within_person  &lt;dbl&gt; 10.071429, 50.071429, 28.071429, 42.071429,…</span></span>
-<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt; $ stress_within_person       &lt;dbl&gt; 0.84285714, 0.74285714, 0.14285714, 0.24285…</span></span></code></pre></div>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; $ self_control               &lt;dbl&gt; 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0…</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; $ wellbeing                  &lt;dbl&gt; 3.5, 4.0, 3.4, 3.7, 3.9, 4.3, 5.3, 3.5, 3.1…</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt; $ screen_time                &lt;dbl&gt; 83, 82, 103, 105, 68, 143, 139, 105, 75, 55…</span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt; $ stress                     &lt;dbl&gt; 3.9, 4.4, 4.8, 4.7, 3.6, 5.3, 2.9, 4.7, 3.7…</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt; $ enjoyment                  &lt;dbl&gt; 4.5, 3.9, 3.8, 4.6, 3.7, 5.0, 5.4, 4.2, 3.9…</span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; $ screen_time_between_person &lt;dbl&gt; 98.0000, 98.0000, 98.0000, 98.0000, 98.0000…</span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; $ stress_between_person      &lt;dbl&gt; 4.121429, 4.121429, 4.121429, 4.121429, 4.1…</span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt; $ screen_time_within_person  &lt;dbl&gt; -15.0000000, -16.0000000, 5.0000000, 7.0000…</span></span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt; $ stress_within_person       &lt;dbl&gt; -0.22142857, 0.27857143, 0.67857143, 0.5785…</span></span></code></pre></div>
 </div>
 </div>
 <div id="fitting-the-rewb-model" class="section level2">
@@ -544,37 +546,37 @@ intercept for person. This is the core REWB specification:</p>
 <span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt; Formula: wellbeing ~ screen_time_within + screen_time_between + (1 | person)</span></span>
 <span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt;    Data: diary_decomp</span></span>
 <span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt; REML criterion at convergence: 2747.7</span></span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt; REML criterion at convergence: 2311.7</span></span>
 <span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a><span class="co">#&gt; Scaled residuals: </span></span>
 <span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a><span class="co">#&gt;     Min      1Q  Median      3Q     Max </span></span>
-<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a><span class="co">#&gt; -2.9465 -0.6343 -0.0225  0.6429  3.3618 </span></span>
+<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a><span class="co">#&gt; -3.5585 -0.6411 -0.0129  0.6385  2.7273 </span></span>
 <span id="cb7-26"><a href="#cb7-26" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb7-27"><a href="#cb7-27" tabindex="-1"></a><span class="co">#&gt; Random effects:</span></span>
 <span id="cb7-28"><a href="#cb7-28" tabindex="-1"></a><span class="co">#&gt;  Groups   Name        Variance Std.Dev.</span></span>
-<span id="cb7-29"><a href="#cb7-29" tabindex="-1"></a><span class="co">#&gt;  person   (Intercept) 0.3126   0.5591  </span></span>
-<span id="cb7-30"><a href="#cb7-30" tabindex="-1"></a><span class="co">#&gt;  Residual             0.3393   0.5825  </span></span>
-<span id="cb7-31"><a href="#cb7-31" tabindex="-1"></a><span class="co">#&gt; Number of obs: 1400, groups:  person, 100</span></span>
+<span id="cb7-29"><a href="#cb7-29" tabindex="-1"></a><span class="co">#&gt;  person   (Intercept) 0.3626   0.6022  </span></span>
+<span id="cb7-30"><a href="#cb7-30" tabindex="-1"></a><span class="co">#&gt;  Residual             0.3235   0.5687  </span></span>
+<span id="cb7-31"><a href="#cb7-31" tabindex="-1"></a><span class="co">#&gt; Number of obs: 1184, groups:  person, 100</span></span>
 <span id="cb7-32"><a href="#cb7-32" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb7-33"><a href="#cb7-33" tabindex="-1"></a><span class="co">#&gt; Fixed effects:</span></span>
 <span id="cb7-34"><a href="#cb7-34" tabindex="-1"></a><span class="co">#&gt;                       Estimate Std. Error         df t value Pr(&gt;|t|)    </span></span>
-<span id="cb7-35"><a href="#cb7-35" tabindex="-1"></a><span class="co">#&gt; (Intercept)          5.364e+00  2.596e-01  9.800e+01  20.659  &lt; 2e-16 ***</span></span>
-<span id="cb7-36"><a href="#cb7-36" tabindex="-1"></a><span class="co">#&gt; screen_time_within   8.585e-03  5.143e-04  1.299e+03  16.694  &lt; 2e-16 ***</span></span>
-<span id="cb7-37"><a href="#cb7-37" tabindex="-1"></a><span class="co">#&gt; screen_time_between -7.095e-03  1.967e-03  9.800e+01  -3.607  0.00049 ***</span></span>
+<span id="cb7-35"><a href="#cb7-35" tabindex="-1"></a><span class="co">#&gt; (Intercept)          5.548e+00  3.378e-01  9.855e+01   16.43  &lt; 2e-16 ***</span></span>
+<span id="cb7-36"><a href="#cb7-36" tabindex="-1"></a><span class="co">#&gt; screen_time_within   8.397e-03  5.442e-04  1.083e+03   15.43  &lt; 2e-16 ***</span></span>
+<span id="cb7-37"><a href="#cb7-37" tabindex="-1"></a><span class="co">#&gt; screen_time_between -8.487e-03  2.526e-03  9.834e+01   -3.36  0.00111 ** </span></span>
 <span id="cb7-38"><a href="#cb7-38" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
 <span id="cb7-39"><a href="#cb7-39" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span></code></pre></div>
 <p><strong>Interpreting the coefficients:</strong></p>
-<p>In this simulated dataset, the within-person coefficient (0.0086) is
+<p>In this simulated dataset, the within-person coefficient (0.0084) is
 positive and highly significant. To illustrate how such an effect would
 be interpreted: on days when someone watches one minute more than their
-own average, their wellbeing is 0.0086 points higher. For a person
-watching 60 minutes more than usual, the expected gain would be 0.52
+own average, their wellbeing is 0.0084 points higher. For a person
+watching 60 minutes more than usual, the expected gain would be 0.50
 wellbeing points.</p>
-<p>The between-person coefficient (-0.0071) is negative and significant.
+<p>The between-person coefficient (-0.0085) is negative and significant.
 Illustrating interpretation: people who watch one minute more per day on
-average show 0.0071 lower wellbeing. For someone who watches 60 minutes
+average show 0.0085 lower wellbeing. For someone who watches 60 minutes
 more per day on average than another person, the expected wellbeing gap
-would be 0.43 points.</p>
+would be 0.51 points.</p>
 <p>The two effects point in <em>opposite directions</em> — exactly the
 pattern built into the simulation. A naive regression conflates
 them:</p>
@@ -586,18 +588,18 @@ them:</p>
 <span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; Residuals:</span></span>
 <span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt;      Min       1Q   Median       3Q      Max </span></span>
-<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; -2.95423 -0.61285  0.01078  0.60269  2.42402 </span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; -2.91016 -0.60219 -0.01771  0.59952  2.57131 </span></span>
 <span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt; Coefficients:</span></span>
 <span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt;              Estimate Std. Error t value Pr(&gt;|t|)    </span></span>
-<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt; (Intercept) 4.3293929  0.0744348  58.164   &lt;2e-16 ***</span></span>
-<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt; screen_time 0.0009457  0.0005496   1.721   0.0855 .  </span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt; (Intercept) 4.1887746  0.0907832  46.140  &lt; 2e-16 ***</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt; screen_time 0.0017710  0.0006594   2.686  0.00733 ** </span></span>
 <span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
 <span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span>
 <span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co">#&gt; Residual standard error: 0.8693 on 1398 degrees of freedom</span></span>
-<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="co">#&gt; Multiple R-squared:  0.002113,   Adjusted R-squared:  0.0014 </span></span>
-<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co">#&gt; F-statistic: 2.961 on 1 and 1398 DF,  p-value: 0.08553</span></span></code></pre></div>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co">#&gt; Residual standard error: 0.8847 on 1182 degrees of freedom</span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="co">#&gt; Multiple R-squared:  0.006067,   Adjusted R-squared:  0.005226 </span></span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co">#&gt; F-statistic: 7.215 on 1 and 1182 DF,  p-value: 0.007332</span></span></code></pre></div>
 <p>The naive coefficient is near zero because the positive within-person
 and negative between-person effects cancel each other out — an entirely
 uninformative result that hides two simulated effects pointing in
@@ -627,34 +629,34 @@ persists after removing this alternative explanation.</p>
 <span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt;     (1 | person)</span></span>
 <span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt;    Data: diary_decomp</span></span>
 <span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt; REML criterion at convergence: 2715.5</span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt; REML criterion at convergence: 2295.7</span></span>
 <span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a><span class="co">#&gt; Scaled residuals: </span></span>
 <span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a><span class="co">#&gt;     Min      1Q  Median      3Q     Max </span></span>
-<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="co">#&gt; -2.9677 -0.6221 -0.0331  0.6453  3.3345 </span></span>
+<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="co">#&gt; -3.5307 -0.6466 -0.0147  0.6388  2.7396 </span></span>
 <span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a><span class="co">#&gt; Random effects:</span></span>
 <span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a><span class="co">#&gt;  Groups   Name        Variance Std.Dev.</span></span>
-<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a><span class="co">#&gt;  person   (Intercept) 0.2129   0.4614  </span></span>
-<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a><span class="co">#&gt;  Residual             0.3393   0.5825  </span></span>
-<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a><span class="co">#&gt; Number of obs: 1400, groups:  person, 100</span></span>
+<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a><span class="co">#&gt;  person   (Intercept) 0.3001   0.5478  </span></span>
+<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a><span class="co">#&gt;  Residual             0.3233   0.5686  </span></span>
+<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a><span class="co">#&gt; Number of obs: 1184, groups:  person, 100</span></span>
 <span id="cb9-25"><a href="#cb9-25" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb9-26"><a href="#cb9-26" tabindex="-1"></a><span class="co">#&gt; Fixed effects:</span></span>
 <span id="cb9-27"><a href="#cb9-27" tabindex="-1"></a><span class="co">#&gt;                      Estimate Std. Error        df t value Pr(&gt;|t|)    </span></span>
-<span id="cb9-28"><a href="#cb9-28" tabindex="-1"></a><span class="co">#&gt; (Intercept)         2.026e+00  5.582e-01 9.700e+01   3.629 0.000457 ***</span></span>
-<span id="cb9-29"><a href="#cb9-29" tabindex="-1"></a><span class="co">#&gt; screen_time_within  8.585e-03  5.143e-04 1.299e+03  16.694  &lt; 2e-16 ***</span></span>
-<span id="cb9-30"><a href="#cb9-30" tabindex="-1"></a><span class="co">#&gt; screen_time_between 2.673e-03  2.233e-03 9.700e+01   1.197 0.234218    </span></span>
-<span id="cb9-31"><a href="#cb9-31" tabindex="-1"></a><span class="co">#&gt; self_control        5.170e-01  7.960e-02 9.700e+01   6.495 3.56e-09 ***</span></span>
+<span id="cb9-28"><a href="#cb9-28" tabindex="-1"></a><span class="co">#&gt; (Intercept)         2.512e+00  7.422e-01 9.953e+01   3.384  0.00102 ** </span></span>
+<span id="cb9-29"><a href="#cb9-29" tabindex="-1"></a><span class="co">#&gt; screen_time_within  8.397e-03  5.440e-04 1.084e+03  15.435  &lt; 2e-16 ***</span></span>
+<span id="cb9-30"><a href="#cb9-30" tabindex="-1"></a><span class="co">#&gt; screen_time_between 5.065e-04  3.058e-03 9.886e+01   0.166  0.86880    </span></span>
+<span id="cb9-31"><a href="#cb9-31" tabindex="-1"></a><span class="co">#&gt; self_control        4.713e-01  1.047e-01 9.984e+01   4.501 1.83e-05 ***</span></span>
 <span id="cb9-32"><a href="#cb9-32" tabindex="-1"></a><span class="co">#&gt; ---</span></span>
 <span id="cb9-33"><a href="#cb9-33" tabindex="-1"></a><span class="co">#&gt; Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</span></span></code></pre></div>
 <p><strong>Interpreting the coefficients:</strong></p>
 <p>In this simulated dataset, the within-person coefficient is unchanged
-(0.0086): <code>self_control</code> is a stable trait measured once per
+(0.0084): <code>self_control</code> is a stable trait measured once per
 person, so it carries no within-person variation and cannot alter the
 within-person estimate. This is a general property of between-person
 covariates in REWB models, not specific to these simulated data.</p>
-<p>The between-person coefficient changes substantially — from -0.0071
-(significant) in the unadjusted model to 0.0027 (<em>p</em> = .23,
+<p>The between-person coefficient changes substantially — from -0.0085
+(significant) in the unadjusted model to 0.0005 (<em>p</em> = .87,
 non-significant) after adjusting for <code>self_control</code>. This
 illustrates confounding: the simulation was designed so that the
 apparent between-person harm of screen time is driven by self-control.

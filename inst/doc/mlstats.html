@@ -352,9 +352,10 @@ within teams.</p>
 <h2>Example Data</h2>
 <p>To demonstrate, we use <code>media_diary</code>, a simulated daily
 diary dataset included with <strong>mlstats</strong>. It mimics a study
-in which 100 participants completed brief daily surveys for 14
-consecutive days (<em>N</em> = 100 persons, <em>T</em> = 1,400 daily
-observations). The variables are:</p>
+in which 100 participants were asked to complete a brief daily survey
+for up to 14 consecutive days; as in most real mobile diary studies, not
+everyone completed every day (<em>N</em> = 100 persons, <em>T</em> =
+5–14 daily observations per person, 1,184 total). The variables are:</p>
 <ul>
 <li><strong><code>person</code></strong>: person identifier</li>
 <li><strong><code>self_control</code></strong>: trait self-control,
@@ -371,20 +372,20 @@ watched that day (1–7)</li>
 </ul>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;media_diary&quot;</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>media_diary</span>
-<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1,400 × 6</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1,184 × 6</span></span>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt;    person self_control wellbeing screen_time stress enjoyment</span></span>
 <span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt;     &lt;int&gt;        &lt;dbl&gt;     &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;     &lt;dbl&gt;</span></span>
-<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt;  1      1          5.1       4.9          80    4.1       5.7</span></span>
-<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt;  2      1          5.1       5.4         120    4         5.6</span></span>
-<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt;  3      1          5.1       5.8          98    3.4       5  </span></span>
-<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt;  4      1          5.1       6.5         112    3.5       6.2</span></span>
-<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt;  5      1          5.1       5.5          21    2.8       4.4</span></span>
-<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt;  6      1          5.1       5.9          84    3.2       6  </span></span>
-<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt;  7      1          5.1       6.4          48    2.6       5.1</span></span>
-<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt;  8      1          5.1       5.7          58    2.6       4.5</span></span>
-<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt;  9      1          5.1       6.5          39    2.4       5.3</span></span>
-<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt; 10      1          5.1       4.8          82    4         5.4</span></span>
-<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt; # ℹ 1,390 more rows</span></span></code></pre></div>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt;  1      1            5       3.5          83    3.9       4.5</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt;  2      1            5       4            82    4.4       3.9</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt;  3      1            5       3.4         103    4.8       3.8</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt;  4      1            5       3.7         105    4.7       4.6</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt;  5      1            5       3.9          68    3.6       3.7</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt;  6      1            5       4.3         143    5.3       5  </span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt;  7      1            5       5.3         139    2.9       5.4</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt;  8      1            5       3.5         105    4.7       4.2</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt;  9      1            5       3.1          75    3.7       3.9</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt; 10      1            5       3.9          55    2.6       3.8</span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt; # ℹ 1,174 more rows</span></span></code></pre></div>
 <p>The data are in long format: each row is one diary entry (one person
 on one day). The <code>person</code> column identifies which person a
 row belongs to.</p>
@@ -407,16 +408,18 @@ and a within-/between-group correlation matrix in a single object:</p>
 <span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt;   ============ ===== ====== ===== ========= ===== ===== ===== ===== =====</span></span>
 <span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt;   variable     n_obs      m    sd     range   `1`   `2`   `3`   `4`   icc</span></span>
 <span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt;   ------------ ----- ------ ----- --------- ----- ----- ----- ----- -----</span></span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt; 1 Self control   100   4.03  0.83 1.60–5.80     –    NA    NA    NA  1.00</span></span>
-<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt; 2 Wellbeing    1,400   4.45  0.87 1.50–6.90  .61*     –  .42* -.43*   .46</span></span>
-<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt; 3 Screen time  1,400 128.66 42.29     0–272 -.67* -.34*     –  .29*   .45</span></span>
-<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; 4 Stress       1,400   3.81  0.91       1–7 -.53* -.38*  .38*     –   .33</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt; 1 Self control   100   3.93  0.70 2.40–6.20     –    NA    NA    NA  1.00</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt; 2 Wellbeing    1,184   4.42  0.89 1.50–7.00  .47*     –  .42* -.40*   .50</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt; 3 Screen time  1,184 132.05 39.01    15–246 -.66* -.32*     –  .29*   .34</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; 4 Stress       1,184   3.77  0.95       1–7 -.55* -.27*  .46*     –   .39</span></span>
 <span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt;   ============ ===== ====== ===== ========= ===== ===== ===== ===== =====</span></span>
 <span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt; # ℹ Within-person correlations above, between-person correlations below the</span></span>
 <span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt; #   diagonal.</span></span>
 <span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt; # ℹ All correlations marked with a star are significant at p &lt; .05.</span></span>
-<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt; # ℹ Correlations estimated via variance decomposition.</span></span>
-<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt; # ℹ Group-weighted multilevel descriptive statistics computed with mlstats.</span></span></code></pre></div>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt; # ℹ Based on 100 persons and 1,184 observations (median 12 per person; range:</span></span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt; #   5–14).</span></span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="co">#&gt; # ℹ Correlations estimated via variance decomposition.</span></span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="co">#&gt; # ℹ Group-weighted multilevel descriptive statistics computed with mlstats.</span></span></code></pre></div>
 <div id="estimation-method" class="section level3">
 <h3>Estimation Method</h3>
 <p>Three estimation methods are available via the <code>method</code>
@@ -458,13 +461,12 @@ formatting (<code>.45</code> instead of <code>0.45</code>).</li>
 <h3>Pretty Printing</h3>
 <p>The result can be formatted for publication via <code>print()</code>.
 All print methods accept optional arguments <code>table_title</code>,
-<code>correlation_note</code>, <code>significance_note</code>, and
-<code>note_text</code>.</p>
+<code>correlation_note</code>, <code>significance_note</code>,
+<code>group_size_note</code>, and <code>note_text</code>.</p>
 <p><strong>tinytable</strong> is included with <strong>mlstats</strong>
 (no extra installation needed):</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>result <span class="sc">|&gt;</span></span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">format =</span> <span class="st">&quot;tt&quot;</span>)</span></code></pre></div>
-<!-- preamble start -->
 
     <script>// TinyTable JavaScript Framework
 // Function factory for creating table-specific operations
@@ -704,23 +706,23 @@ function tinytable_rank_sorter(a, b, aRow, bRow, column, dir, sorterParams) {
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_r0lf2a0xgnudk1afp2fk = TinyTable.createTableFunctions("tinytable_r0lf2a0xgnudk1afp2fk");
+      const tableFns_7kid6ssmvqbfr6cvuy6c = TinyTable.createTableFunctions("tinytable_7kid6ssmvqbfr6cvuy6c");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '-1', j: 6 }, { i: '-1', j: 10 } ], css_id: 'tinytable_css_lop6rls56jowq82iaojj',}, 
-          { positions: [ { i: '-1', j: 4 }, { i: '-1', j: 5 }, { i: '-1', j: 8 }, { i: '-1', j: 9 } ], css_id: 'tinytable_css_7wo8bu7197y62b29i6jr',}, 
-          { positions: [ { i: '-1', j: 3 }, { i: '-1', j: 7 }, { i: '-1', j: 11 } ], css_id: 'tinytable_css_nm5x7wxkpfyo7aetbch3',}, 
-          { positions: [ { i: '4', j: 1 }, { i: '4', j: 2 }, { i: '4', j: 3 }, { i: '4', j: 4 }, { i: '4', j: 5 }, { i: '4', j: 6 }, { i: '4', j: 7 }, { i: '4', j: 8 }, { i: '4', j: 9 }, { i: '4', j: 10 }, { i: '4', j: 11 } ], css_id: 'tinytable_css_xvqvik6v2ecpn6lstmnz',}, 
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 }, { i: '0', j: 7 }, { i: '0', j: 8 }, { i: '0', j: 9 }, { i: '0', j: 10 }, { i: '0', j: 11 } ], css_id: 'tinytable_css_2ejxq8xx9dlhp0iacjil',}, 
-          { positions: [ { i: '-1', j: 1 }, { i: '-1', j: 2 } ], css_id: 'tinytable_css_p38nnmec78ee3ufy1l7w',}, 
+          { positions: [ { i: '-1', j: 6 }, { i: '-1', j: 10 } ], css_id: 'tinytable_css_6wscnfbq9ef6fpiq1zdg',}, 
+          { positions: [ { i: '-1', j: 4 }, { i: '-1', j: 5 }, { i: '-1', j: 8 }, { i: '-1', j: 9 } ], css_id: 'tinytable_css_kkpzppmv0uzddv5sawyt',}, 
+          { positions: [ { i: '-1', j: 3 }, { i: '-1', j: 7 }, { i: '-1', j: 11 } ], css_id: 'tinytable_css_wjs7gogfcabbc36utt6y',}, 
+          { positions: [ { i: '4', j: 1 }, { i: '4', j: 2 }, { i: '4', j: 3 }, { i: '4', j: 4 }, { i: '4', j: 5 }, { i: '4', j: 6 }, { i: '4', j: 7 }, { i: '4', j: 8 }, { i: '4', j: 9 }, { i: '4', j: 10 }, { i: '4', j: 11 } ], css_id: 'tinytable_css_257reqc5vd0uyjiptwp3',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 }, { i: '0', j: 7 }, { i: '0', j: 8 }, { i: '0', j: 9 }, { i: '0', j: 10 }, { i: '0', j: 11 } ], css_id: 'tinytable_css_vdh3lidry3hh9tjwv0jx',}, 
+          { positions: [ { i: '-1', j: 1 }, { i: '-1', j: 2 } ], css_id: 'tinytable_css_0s7xx19is8mf7fmk5j3f',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_r0lf2a0xgnudk1afp2fk.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_7kid6ssmvqbfr6cvuy6c.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -846,6 +848,11 @@ position: relative;
 --line-width-bottom: 0.1em;
 --line-width-left: 0.1em;
 
+--line-type-top: solid;
+--line-type-right: solid;
+--line-type-bottom: solid;
+--line-type-left: solid;
+
 --trim-top-left: 0%;
 --trim-top-right: 0%;
 --trim-right-top: 0%;
@@ -865,9 +872,9 @@ right: var(--trim-right-top, 0);
 bottom: 0;
 pointer-events: none;
 z-index: 1;
-border-top: calc(var(--border-top) * var(--line-width-top)) solid var(--line-color-top);
-border-right: calc(var(--border-right) * var(--line-width-right)) solid var(--line-color-right);
-border-left: calc(var(--border-left) * var(--line-width-left)) solid var(--line-color-left);
+border-top: calc(var(--border-top) * var(--line-width-top)) var(--line-type-top, solid) var(--line-color-top);
+border-right: calc(var(--border-right) * var(--line-width-right)) var(--line-type-right, solid) var(--line-color-right);
+border-left: calc(var(--border-left) * var(--line-width-left)) var(--line-type-left, solid) var(--line-color-left);
 }
 
 .tinytable :is(td, th)[class*="tinytable_css_"]::after {
@@ -876,8 +883,8 @@ position: absolute;
 left: var(--trim-bottom-left, 0);
 right: var(--trim-bottom-right, 0);
 bottom: var(--trim-left-bottom, var(--trim-right-bottom, 0));
-height: calc(var(--border-bottom) * var(--line-width-bottom));
-background: var(--line-color-bottom);
+height: 0;
+border-bottom: calc(var(--border-bottom) * var(--line-width-bottom)) var(--line-type-bottom, solid) var(--line-color-bottom);
 pointer-events: none;
 z-index: 2;
 }
@@ -923,15 +930,15 @@ line-height: var(--tt-line-height-footnote-tight);
 </style>
     <style>
 
-#tinytable_r0lf2a0xgnudk1afp2fk td.tinytable_css_lop6rls56jowq82iaojj, #tinytable_r0lf2a0xgnudk1afp2fk th.tinytable_css_lop6rls56jowq82iaojj { position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.03em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 3%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-#tinytable_r0lf2a0xgnudk1afp2fk td.tinytable_css_7wo8bu7197y62b29i6jr, #tinytable_r0lf2a0xgnudk1afp2fk th.tinytable_css_7wo8bu7197y62b29i6jr { position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.03em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-#tinytable_r0lf2a0xgnudk1afp2fk td.tinytable_css_nm5x7wxkpfyo7aetbch3, #tinytable_r0lf2a0xgnudk1afp2fk th.tinytable_css_nm5x7wxkpfyo7aetbch3 { position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.03em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 3%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-#tinytable_r0lf2a0xgnudk1afp2fk td.tinytable_css_xvqvik6v2ecpn6lstmnz, #tinytable_r0lf2a0xgnudk1afp2fk th.tinytable_css_xvqvik6v2ecpn6lstmnz { position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; }
-#tinytable_r0lf2a0xgnudk1afp2fk td.tinytable_css_2ejxq8xx9dlhp0iacjil, #tinytable_r0lf2a0xgnudk1afp2fk th.tinytable_css_2ejxq8xx9dlhp0iacjil { position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; }
-#tinytable_r0lf2a0xgnudk1afp2fk td.tinytable_css_p38nnmec78ee3ufy1l7w, #tinytable_r0lf2a0xgnudk1afp2fk th.tinytable_css_p38nnmec78ee3ufy1l7w { position: relative; --border-bottom: 0; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+#tinytable_7kid6ssmvqbfr6cvuy6c td.tinytable_css_6wscnfbq9ef6fpiq1zdg, #tinytable_7kid6ssmvqbfr6cvuy6c th.tinytable_css_6wscnfbq9ef6fpiq1zdg { position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.03em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 3%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+#tinytable_7kid6ssmvqbfr6cvuy6c td.tinytable_css_kkpzppmv0uzddv5sawyt, #tinytable_7kid6ssmvqbfr6cvuy6c th.tinytable_css_kkpzppmv0uzddv5sawyt { position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.03em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+#tinytable_7kid6ssmvqbfr6cvuy6c td.tinytable_css_wjs7gogfcabbc36utt6y, #tinytable_7kid6ssmvqbfr6cvuy6c th.tinytable_css_wjs7gogfcabbc36utt6y { position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.03em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 3%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+#tinytable_7kid6ssmvqbfr6cvuy6c td.tinytable_css_257reqc5vd0uyjiptwp3, #tinytable_7kid6ssmvqbfr6cvuy6c th.tinytable_css_257reqc5vd0uyjiptwp3 { position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; }
+#tinytable_7kid6ssmvqbfr6cvuy6c td.tinytable_css_vdh3lidry3hh9tjwv0jx, #tinytable_7kid6ssmvqbfr6cvuy6c th.tinytable_css_vdh3lidry3hh9tjwv0jx { position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; }
+#tinytable_7kid6ssmvqbfr6cvuy6c td.tinytable_css_0s7xx19is8mf7fmk5j3f, #tinytable_7kid6ssmvqbfr6cvuy6c th.tinytable_css_0s7xx19is8mf7fmk5j3f { position: relative; --border-bottom: 0; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
 </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_r0lf2a0xgnudk1afp2fk" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_7kid6ssmvqbfr6cvuy6c" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <caption>Multilevel Descriptive Statistics</caption>
         <thead>
 <tr>
@@ -956,6 +963,7 @@ line-height: var(--tt-line-height-footnote-tight);
               </tr>
         </thead>
         <tfoot><tr><td colspan="11"><sup></sup> <em>Note.</em> Group-weighted multilevel descriptive statistics computed with mlstats.</td></tr>
+<tr><td colspan="11"><sup></sup> Based on 100 persons and 1,184 observations (median 12 per person; range: 5–14).</td></tr>
 <tr><td colspan="11"><sup>a</sup> Within-person correlations above, between-person correlations below the diagonal.</td></tr>
 <tr><td colspan="11"><sup>b</sup> All correlations marked with a star are significant at p &lt; .05.</td></tr></tfoot>
         <tbody>
@@ -963,9 +971,9 @@ line-height: var(--tt-line-height-footnote-tight);
                   <td data-row="1" data-col="1">1</td>
                   <td data-row="1" data-col="2">Self control</td>
                   <td data-row="1" data-col="3">100</td>
-                  <td data-row="1" data-col="4">4.03</td>
-                  <td data-row="1" data-col="5">0.83</td>
-                  <td data-row="1" data-col="6">1.60–5.80</td>
+                  <td data-row="1" data-col="4">3.93</td>
+                  <td data-row="1" data-col="5">0.70</td>
+                  <td data-row="1" data-col="6">2.40–6.20</td>
                   <td data-row="1" data-col="7">–</td>
                   <td data-row="1" data-col="8">NA</td>
                   <td data-row="1" data-col="9">NA</td>
@@ -975,41 +983,41 @@ line-height: var(--tt-line-height-footnote-tight);
                 <tr>
                   <td data-row="2" data-col="1">2</td>
                   <td data-row="2" data-col="2">Wellbeing</td>
-                  <td data-row="2" data-col="3">1,400</td>
-                  <td data-row="2" data-col="4">4.45</td>
-                  <td data-row="2" data-col="5">0.87</td>
-                  <td data-row="2" data-col="6">1.50–6.90</td>
-                  <td data-row="2" data-col="7">.61*</td>
+                  <td data-row="2" data-col="3">1,184</td>
+                  <td data-row="2" data-col="4">4.42</td>
+                  <td data-row="2" data-col="5">0.89</td>
+                  <td data-row="2" data-col="6">1.50–7.00</td>
+                  <td data-row="2" data-col="7">.47*</td>
                   <td data-row="2" data-col="8">–</td>
                   <td data-row="2" data-col="9">.42*</td>
-                  <td data-row="2" data-col="10">-.43*</td>
-                  <td data-row="2" data-col="11">.46</td>
+                  <td data-row="2" data-col="10">-.40*</td>
+                  <td data-row="2" data-col="11">.50</td>
                 </tr>
                 <tr>
                   <td data-row="3" data-col="1">3</td>
                   <td data-row="3" data-col="2">Screen time</td>
-                  <td data-row="3" data-col="3">1,400</td>
-                  <td data-row="3" data-col="4">128.66</td>
-                  <td data-row="3" data-col="5">42.29</td>
-                  <td data-row="3" data-col="6">0–272</td>
-                  <td data-row="3" data-col="7">-.67*</td>
-                  <td data-row="3" data-col="8">-.34*</td>
+                  <td data-row="3" data-col="3">1,184</td>
+                  <td data-row="3" data-col="4">132.05</td>
+                  <td data-row="3" data-col="5">39.01</td>
+                  <td data-row="3" data-col="6">15–246</td>
+                  <td data-row="3" data-col="7">-.66*</td>
+                  <td data-row="3" data-col="8">-.32*</td>
                   <td data-row="3" data-col="9">–</td>
                   <td data-row="3" data-col="10">.29*</td>
-                  <td data-row="3" data-col="11">.45</td>
+                  <td data-row="3" data-col="11">.34</td>
                 </tr>
                 <tr>
                   <td data-row="4" data-col="1">4</td>
                   <td data-row="4" data-col="2">Stress</td>
-                  <td data-row="4" data-col="3">1,400</td>
-                  <td data-row="4" data-col="4">3.81</td>
-                  <td data-row="4" data-col="5">0.91</td>
+                  <td data-row="4" data-col="3">1,184</td>
+                  <td data-row="4" data-col="4">3.77</td>
+                  <td data-row="4" data-col="5">0.95</td>
                   <td data-row="4" data-col="6">1–7</td>
-                  <td data-row="4" data-col="7">-.53*</td>
-                  <td data-row="4" data-col="8">-.38*</td>
-                  <td data-row="4" data-col="9">.38*</td>
+                  <td data-row="4" data-col="7">-.55*</td>
+                  <td data-row="4" data-col="8">-.27*</td>
+                  <td data-row="4" data-col="9">.46*</td>
                   <td data-row="4" data-col="10">–</td>
-                  <td data-row="4" data-col="11">.33</td>
+                  <td data-row="4" data-col="11">.39</td>
                 </tr>
         </tbody>
       </table>
@@ -1020,20 +1028,20 @@ formatted HTML tables. It must be installed separately:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;gt&quot;</span>)</span></code></pre></div>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>result <span class="sc">|&gt;</span></span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">format =</span> <span class="st">&quot;gt&quot;</span>)</span></code></pre></div>
-<div id="uzszgxryfi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#uzszgxryfi table {
+<div id="ziyvccxelg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ziyvccxelg table {
 font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 -webkit-font-smoothing: antialiased;
 -moz-osx-font-smoothing: grayscale;
 }
-#uzszgxryfi thead, #uzszgxryfi tbody, #uzszgxryfi tfoot, #uzszgxryfi tr, #uzszgxryfi td, #uzszgxryfi th {
+#ziyvccxelg thead, #ziyvccxelg tbody, #ziyvccxelg tfoot, #ziyvccxelg tr, #ziyvccxelg td, #ziyvccxelg th {
 border-style: none;
 }
-#uzszgxryfi p {
+#ziyvccxelg p {
 margin: 0;
 padding: 0;
 }
-#uzszgxryfi .gt_table {
+#ziyvccxelg .gt_table {
 display: table;
 border-collapse: collapse;
 line-height: normal;
@@ -1058,11 +1066,11 @@ border-left-style: none;
 border-left-width: 2px;
 border-left-color: #D3D3D3;
 }
-#uzszgxryfi .gt_caption {
+#ziyvccxelg .gt_caption {
 padding-top: 4px;
 padding-bottom: 4px;
 }
-#uzszgxryfi .gt_title {
+#ziyvccxelg .gt_title {
 color: #333333;
 font-size: 16px;
 font-weight: initial;
@@ -1073,7 +1081,7 @@ padding-right: 5px;
 border-bottom-color: #FFFFFF;
 border-bottom-width: 0;
 }
-#uzszgxryfi .gt_subtitle {
+#ziyvccxelg .gt_subtitle {
 color: #333333;
 font-size: 85%;
 font-weight: initial;
@@ -1084,7 +1092,7 @@ padding-right: 5px;
 border-top-color: #FFFFFF;
 border-top-width: 0;
 }
-#uzszgxryfi .gt_heading {
+#ziyvccxelg .gt_heading {
 background-color: #FFFFFF;
 text-align: left;
 border-bottom-color: #FFFFFF;
@@ -1095,12 +1103,12 @@ border-right-style: none;
 border-right-width: 1px;
 border-right-color: #D3D3D3;
 }
-#uzszgxryfi .gt_bottom_border {
+#ziyvccxelg .gt_bottom_border {
 border-bottom-style: solid;
 border-bottom-width: 2px;
 border-bottom-color: #D3D3D3;
 }
-#uzszgxryfi .gt_col_headings {
+#ziyvccxelg .gt_col_headings {
 border-top-style: solid;
 border-top-width: 1px;
 border-top-color: #000000;
@@ -1114,7 +1122,7 @@ border-right-style: none;
 border-right-width: 1px;
 border-right-color: #D3D3D3;
 }
-#uzszgxryfi .gt_col_heading {
+#ziyvccxelg .gt_col_heading {
 color: #333333;
 background-color: #FFFFFF;
 font-size: 100%;
@@ -1133,7 +1141,7 @@ padding-left: 5px;
 padding-right: 5px;
 overflow-x: hidden;
 }
-#uzszgxryfi .gt_column_spanner_outer {
+#ziyvccxelg .gt_column_spanner_outer {
 color: #333333;
 background-color: #FFFFFF;
 font-size: 100%;
@@ -1144,13 +1152,13 @@ padding-bottom: 0;
 padding-left: 4px;
 padding-right: 4px;
 }
-#uzszgxryfi .gt_column_spanner_outer:first-child {
+#ziyvccxelg .gt_column_spanner_outer:first-child {
 padding-left: 0;
 }
-#uzszgxryfi .gt_column_spanner_outer:last-child {
+#ziyvccxelg .gt_column_spanner_outer:last-child {
 padding-right: 0;
 }
-#uzszgxryfi .gt_column_spanner {
+#ziyvccxelg .gt_column_spanner {
 border-bottom-style: solid;
 border-bottom-width: 1px;
 border-bottom-color: #000000;
@@ -1161,10 +1169,10 @@ overflow-x: hidden;
 display: inline-block;
 width: 100%;
 }
-#uzszgxryfi .gt_spanner_row {
+#ziyvccxelg .gt_spanner_row {
 border-bottom-style: hidden;
 }
-#uzszgxryfi .gt_group_heading {
+#ziyvccxelg .gt_group_heading {
 padding-top: 8px;
 padding-bottom: 8px;
 padding-left: 5px;
@@ -1189,7 +1197,7 @@ border-right-color: #D3D3D3;
 vertical-align: middle;
 text-align: left;
 }
-#uzszgxryfi .gt_empty_group_heading {
+#ziyvccxelg .gt_empty_group_heading {
 padding: 0.5px;
 color: #333333;
 background-color: #FFFFFF;
@@ -1203,13 +1211,13 @@ border-bottom-width: 2px;
 border-bottom-color: #D3D3D3;
 vertical-align: middle;
 }
-#uzszgxryfi .gt_from_md > :first-child {
+#ziyvccxelg .gt_from_md > :first-child {
 margin-top: 0;
 }
-#uzszgxryfi .gt_from_md > :last-child {
+#ziyvccxelg .gt_from_md > :last-child {
 margin-bottom: 0;
 }
-#uzszgxryfi .gt_row {
+#ziyvccxelg .gt_row {
 padding-top: 8px;
 padding-bottom: 8px;
 padding-left: 5px;
@@ -1227,7 +1235,7 @@ border-right-color: #D3D3D3;
 vertical-align: middle;
 overflow-x: hidden;
 }
-#uzszgxryfi .gt_stub {
+#ziyvccxelg .gt_stub {
 color: #333333;
 background-color: #FFFFFF;
 font-size: 100%;
@@ -1239,7 +1247,7 @@ border-right-color: #D3D3D3;
 padding-left: 5px;
 padding-right: 5px;
 }
-#uzszgxryfi .gt_stub_row_group {
+#ziyvccxelg .gt_stub_row_group {
 color: #333333;
 background-color: #FFFFFF;
 font-size: 100%;
@@ -1252,13 +1260,13 @@ padding-left: 5px;
 padding-right: 5px;
 vertical-align: top;
 }
-#uzszgxryfi .gt_row_group_first td {
+#ziyvccxelg .gt_row_group_first td {
 border-top-width: 2px;
 }
-#uzszgxryfi .gt_row_group_first th {
+#ziyvccxelg .gt_row_group_first th {
 border-top-width: 2px;
 }
-#uzszgxryfi .gt_summary_row {
+#ziyvccxelg .gt_summary_row {
 color: #333333;
 background-color: #FFFFFF;
 text-transform: inherit;
@@ -1267,14 +1275,14 @@ padding-bottom: 8px;
 padding-left: 5px;
 padding-right: 5px;
 }
-#uzszgxryfi .gt_first_summary_row {
+#ziyvccxelg .gt_first_summary_row {
 border-top-style: solid;
 border-top-color: #D3D3D3;
 }
-#uzszgxryfi .gt_first_summary_row.thick {
+#ziyvccxelg .gt_first_summary_row.thick {
 border-top-width: 2px;
 }
-#uzszgxryfi .gt_last_summary_row {
+#ziyvccxelg .gt_last_summary_row {
 padding-top: 8px;
 padding-bottom: 8px;
 padding-left: 5px;
@@ -1283,7 +1291,7 @@ border-bottom-style: solid;
 border-bottom-width: 2px;
 border-bottom-color: #D3D3D3;
 }
-#uzszgxryfi .gt_grand_summary_row {
+#ziyvccxelg .gt_grand_summary_row {
 color: #333333;
 background-color: #FFFFFF;
 text-transform: inherit;
@@ -1292,7 +1300,7 @@ padding-bottom: 8px;
 padding-left: 5px;
 padding-right: 5px;
 }
-#uzszgxryfi .gt_first_grand_summary_row {
+#ziyvccxelg .gt_first_grand_summary_row {
 padding-top: 8px;
 padding-bottom: 8px;
 padding-left: 5px;
@@ -1301,7 +1309,7 @@ border-top-style: double;
 border-top-width: 6px;
 border-top-color: #D3D3D3;
 }
-#uzszgxryfi .gt_last_grand_summary_row_top {
+#ziyvccxelg .gt_last_grand_summary_row_top {
 padding-top: 8px;
 padding-bottom: 8px;
 padding-left: 5px;
@@ -1310,10 +1318,10 @@ border-bottom-style: double;
 border-bottom-width: 6px;
 border-bottom-color: #D3D3D3;
 }
-#uzszgxryfi .gt_striped {
+#ziyvccxelg .gt_striped {
 background-color: rgba(128, 128, 128, 0.05);
 }
-#uzszgxryfi .gt_table_body {
+#ziyvccxelg .gt_table_body {
 border-top-style: solid;
 border-top-width: 1px;
 border-top-color: #FFFFFF;
@@ -1321,7 +1329,7 @@ border-bottom-style: solid;
 border-bottom-width: 1px;
 border-bottom-color: #000000;
 }
-#uzszgxryfi .gt_footnotes {
+#ziyvccxelg .gt_footnotes {
 color: #333333;
 background-color: #FFFFFF;
 border-bottom-style: none;
@@ -1334,7 +1342,7 @@ border-right-style: none;
 border-right-width: 2px;
 border-right-color: #D3D3D3;
 }
-#uzszgxryfi .gt_footnote {
+#ziyvccxelg .gt_footnote {
 margin: 0px;
 font-size: 90%;
 padding-top: 4px;
@@ -1342,7 +1350,7 @@ padding-bottom: 4px;
 padding-left: 5px;
 padding-right: 5px;
 }
-#uzszgxryfi .gt_sourcenotes {
+#ziyvccxelg .gt_sourcenotes {
 color: #333333;
 background-color: #FFFFFF;
 border-bottom-style: none;
@@ -1355,64 +1363,64 @@ border-right-style: none;
 border-right-width: 2px;
 border-right-color: #D3D3D3;
 }
-#uzszgxryfi .gt_sourcenote {
+#ziyvccxelg .gt_sourcenote {
 font-size: 90%;
 padding-top: 4px;
 padding-bottom: 4px;
 padding-left: 5px;
 padding-right: 5px;
 }
-#uzszgxryfi .gt_left {
+#ziyvccxelg .gt_left {
 text-align: left;
 }
-#uzszgxryfi .gt_center {
+#ziyvccxelg .gt_center {
 text-align: center;
 }
-#uzszgxryfi .gt_right {
+#ziyvccxelg .gt_right {
 text-align: right;
 font-variant-numeric: tabular-nums;
 }
-#uzszgxryfi .gt_font_normal {
+#ziyvccxelg .gt_font_normal {
 font-weight: normal;
 }
-#uzszgxryfi .gt_font_bold {
+#ziyvccxelg .gt_font_bold {
 font-weight: bold;
 }
-#uzszgxryfi .gt_font_italic {
+#ziyvccxelg .gt_font_italic {
 font-style: italic;
 }
-#uzszgxryfi .gt_super {
+#ziyvccxelg .gt_super {
 font-size: 65%;
 }
-#uzszgxryfi .gt_footnote_marks {
+#ziyvccxelg .gt_footnote_marks {
 font-size: 75%;
 vertical-align: 0.4em;
 position: initial;
 }
-#uzszgxryfi .gt_asterisk {
+#ziyvccxelg .gt_asterisk {
 font-size: 100%;
 vertical-align: 0;
 }
-#uzszgxryfi .gt_indent_1 {
+#ziyvccxelg .gt_indent_1 {
 text-indent: 5px;
 }
-#uzszgxryfi .gt_indent_2 {
+#ziyvccxelg .gt_indent_2 {
 text-indent: 10px;
 }
-#uzszgxryfi .gt_indent_3 {
+#ziyvccxelg .gt_indent_3 {
 text-indent: 15px;
 }
-#uzszgxryfi .gt_indent_4 {
+#ziyvccxelg .gt_indent_4 {
 text-indent: 20px;
 }
-#uzszgxryfi .gt_indent_5 {
+#ziyvccxelg .gt_indent_5 {
 text-indent: 25px;
 }
-#uzszgxryfi .katex-display {
+#ziyvccxelg .katex-display {
 display: inline-flex !important;
 margin-bottom: 0.75em !important;
 }
-#uzszgxryfi div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ziyvccxelg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
 height: 0px !important;
 }
 </style>
@@ -1451,9 +1459,9 @@ height: 0px !important;
     <tr><th id="stub_1_1" scope="row" class="gt_row gt_center gt_stub" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">1</th>
 <td headers="stub_1_1 variable" class="gt_row gt_left" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">Self control</td>
 <td headers="stub_1_1 n_obs" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">100</td>
-<td headers="stub_1_1 m" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">4.03</td>
-<td headers="stub_1_1 sd" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">0.83</td>
-<td headers="stub_1_1 range" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">1.60–5.80</td>
+<td headers="stub_1_1 m" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">3.93</td>
+<td headers="stub_1_1 sd" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">0.70</td>
+<td headers="stub_1_1 range" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">2.40–6.20</td>
 <td headers="stub_1_1 1" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">–</td>
 <td headers="stub_1_1 2" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">NA</td>
 <td headers="stub_1_1 3" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">NA</td>
@@ -1461,41 +1469,44 @@ height: 0px !important;
 <td headers="stub_1_1 icc" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">1.00</td></tr>
     <tr><th id="stub_1_2" scope="row" class="gt_row gt_center gt_stub" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">2</th>
 <td headers="stub_1_2 variable" class="gt_row gt_left" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">Wellbeing</td>
-<td headers="stub_1_2 n_obs" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">1,400</td>
-<td headers="stub_1_2 m" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">4.45</td>
-<td headers="stub_1_2 sd" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">0.87</td>
-<td headers="stub_1_2 range" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">1.50–6.90</td>
-<td headers="stub_1_2 1" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">.61*</td>
+<td headers="stub_1_2 n_obs" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">1,184</td>
+<td headers="stub_1_2 m" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">4.42</td>
+<td headers="stub_1_2 sd" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">0.89</td>
+<td headers="stub_1_2 range" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">1.50–7.00</td>
+<td headers="stub_1_2 1" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">.47*</td>
 <td headers="stub_1_2 2" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">–</td>
 <td headers="stub_1_2 3" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">.42*</td>
-<td headers="stub_1_2 4" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">-.43*</td>
-<td headers="stub_1_2 icc" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">.46</td></tr>
+<td headers="stub_1_2 4" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">-.40*</td>
+<td headers="stub_1_2 icc" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">.50</td></tr>
     <tr><th id="stub_1_3" scope="row" class="gt_row gt_center gt_stub" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">3</th>
 <td headers="stub_1_3 variable" class="gt_row gt_left" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">Screen time</td>
-<td headers="stub_1_3 n_obs" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">1,400</td>
-<td headers="stub_1_3 m" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">128.66</td>
-<td headers="stub_1_3 sd" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">42.29</td>
-<td headers="stub_1_3 range" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">0–272</td>
-<td headers="stub_1_3 1" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">-.67*</td>
-<td headers="stub_1_3 2" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">-.34*</td>
+<td headers="stub_1_3 n_obs" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">1,184</td>
+<td headers="stub_1_3 m" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">132.05</td>
+<td headers="stub_1_3 sd" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">39.01</td>
+<td headers="stub_1_3 range" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">15–246</td>
+<td headers="stub_1_3 1" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">-.66*</td>
+<td headers="stub_1_3 2" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">-.32*</td>
 <td headers="stub_1_3 3" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">–</td>
 <td headers="stub_1_3 4" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">.29*</td>
-<td headers="stub_1_3 icc" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">.45</td></tr>
+<td headers="stub_1_3 icc" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">.34</td></tr>
     <tr><th id="stub_1_4" scope="row" class="gt_row gt_center gt_stub" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">4</th>
 <td headers="stub_1_4 variable" class="gt_row gt_left" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">Stress</td>
-<td headers="stub_1_4 n_obs" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">1,400</td>
-<td headers="stub_1_4 m" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">3.81</td>
-<td headers="stub_1_4 sd" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">0.91</td>
+<td headers="stub_1_4 n_obs" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">1,184</td>
+<td headers="stub_1_4 m" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">3.77</td>
+<td headers="stub_1_4 sd" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">0.95</td>
 <td headers="stub_1_4 range" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">1–7</td>
-<td headers="stub_1_4 1" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">-.53*</td>
-<td headers="stub_1_4 2" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">-.38*</td>
-<td headers="stub_1_4 3" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">.38*</td>
+<td headers="stub_1_4 1" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">-.55*</td>
+<td headers="stub_1_4 2" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">-.27*</td>
+<td headers="stub_1_4 3" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">.46*</td>
 <td headers="stub_1_4 4" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">–</td>
-<td headers="stub_1_4 icc" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">.33</td></tr>
+<td headers="stub_1_4 icc" class="gt_row gt_center" style="border-top-width: 0px; border-top-style: solid; border-top-color: #000000; border-bottom-width: 0px; border-bottom-style: solid; border-bottom-color: #000000; border-left-width: 0px; border-left-style: solid; border-left-color: #000000; border-right-width: 0px; border-right-style: solid; border-right-color: #000000; background-color: #FFFFFF;">.39</td></tr>
   </tbody>
   <tfoot>
     <tr class="gt_sourcenotes">
       <td class="gt_sourcenote" colspan="11"><span class="gt_from_md">Group-weighted multilevel descriptive statistics computed with mlstats.</span></td>
+    </tr>
+    <tr class="gt_sourcenotes">
+      <td class="gt_sourcenote" colspan="11"><span class="gt_from_md">Based on 100 persons and 1,184 observations (median 12 per person; range: 5–14).</span></td>
     </tr>
     <tr class="gt_sourcenotes">
       <td class="gt_sourcenote" colspan="11"><span class="gt_from_md"><sup>a</sup> Within-person correlations above, between-person correlations below the diagonal.</span></td>
@@ -1542,20 +1553,20 @@ grand-mean-centered value</li>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>    <span class="at">vars  =</span> <span class="fu">c</span>(<span class="st">&quot;stress&quot;</span>, <span class="st">&quot;screen_time&quot;</span>)</span>
 <span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">starts_with</span>(<span class="st">&quot;stress&quot;</span>))</span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1,400 × 3</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1,184 × 3</span></span>
 <span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt;    stress stress_between_person stress_within_person</span></span>
 <span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt;     &lt;dbl&gt;                 &lt;dbl&gt;                &lt;dbl&gt;</span></span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt;  1    4.1                  3.26               0.843 </span></span>
-<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;  2    4                    3.26               0.743 </span></span>
-<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt;  3    3.4                  3.26               0.143 </span></span>
-<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt;  4    3.5                  3.26               0.243 </span></span>
-<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt;  5    2.8                  3.26              -0.457 </span></span>
-<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt;  6    3.2                  3.26              -0.0571</span></span>
-<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt;  7    2.6                  3.26              -0.657 </span></span>
-<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt;  8    2.6                  3.26              -0.657 </span></span>
-<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt;  9    2.4                  3.26              -0.857 </span></span>
-<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt; 10    4                    3.26               0.743 </span></span>
-<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt; # ℹ 1,390 more rows</span></span></code></pre></div>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt;  1    3.9                  4.12               -0.221</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;  2    4.4                  4.12                0.279</span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt;  3    4.8                  4.12                0.679</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt;  4    4.7                  4.12                0.579</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt;  5    3.6                  4.12               -0.521</span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt;  6    5.3                  4.12                1.18 </span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt;  7    2.9                  4.12               -1.22 </span></span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt;  8    4.7                  4.12                0.579</span></span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt;  9    3.7                  4.12               -0.421</span></span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt; 10    2.6                  4.12               -1.52 </span></span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt; # ℹ 1,174 more rows</span></span></code></pre></div>
 <p>The within and between components serve as separate predictors in
 Random Effects Within-Between (REWB) models, which estimate distinct
 within-group and between-group effects. See
